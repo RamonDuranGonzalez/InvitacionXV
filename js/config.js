@@ -32,11 +32,11 @@ const EVENT_CONFIG = {
   // Confirmación por WhatsApp (código de país + 10 dígitos sin espacios, ej. "527861078714")
   // Si se deja vacío "", WhatsApp abrirá el selector de contacto con el mensaje prellenado.
   whatsapp: {
-    phone: "",
+    phone: "5213871233729",
     buildMessage: (name, guests) => {
       const nombreInvitado = name && name.trim() ? name.trim() : "Invitado(s)";
       const personas = guests || "1 persona";
-      return `¡Hola! Confirmo con mucho gusto mi asistencia a los XV Años de Jocelyn Yaritzi el sábado 16 de enero de 2027.\n\n👤 Nombre: ${nombreInvitado}\n👥 Asistencia: ${personas}\n\n¡Ahí nos vemos para celebrar! ✨👑`;
+      return `¡Hola! Confirmo con mucho gusto mi asistencia a los XV Años de Jocelyn Yaritzi el sábado 16 de enero de 2027.\n\n\u{1F464} Nombre: ${nombreInvitado}\n\u{1F465} Asistencia: ${personas}\n\n¡Ahí nos vemos para celebrar! \u{2728}\u{1F451}`;
     },
     defaultMessage:
       "¡Hola! Confirmo con mucho gusto mi asistencia a los XV Años de Jocelyn Yaritzi el sábado 16 de enero de 2027.",
@@ -48,14 +48,14 @@ const EVENT_CONFIG = {
       name: "Iglesia Santiago Apóstol",
       time: "1:00 PM",
       mapUrl:
-        "https://www.google.com/maps/search/?api=1&query=Iglesia+Santiago+Apostol",
+        "https://www.google.com/maps/place/Parroquia+de+Santiago+Ap%C3%B3stol/@19.5711733,-100.4679859,16z/data=!4m6!3m5!1s0x85d2b73f35c372cb:0x6f90b83a5115542d!8m2!3d19.5673059!4d-100.463576!16s%2Fg%2F12nqgncyn?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
     },
     reception: {
       name: "Salón Monteluna",
       address: "Santa Ana",
       time: "Al término de la misa",
       mapUrl:
-        "https://www.google.com/maps/search/?api=1&query=Salon+Monteluna+Santa+Ana",
+        "https://www.google.com/maps/place/Sal%C3%B3n+Monteluna/@19.5829599,-100.4742515,16z/data=!4m6!3m5!1s0x85d2b70046891c31:0x17d4cef3e6a71dff!8m2!3d19.5815883!4d-100.4693303!16s%2Fg%2F11zh61pz2y?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
     },
   },
 
@@ -104,4 +104,13 @@ const EVENT_CONFIG = {
   // ("tall" = retrato vertical en 2 columnas, "wide" = panorámica ancho completo)
   // ==========================================================
   gallery: [],
+
+  // ==========================================================
+  // FOTO FINAL DE CIERRE (VARIANTE BLANCO Y NEGRO)
+  // Cambia blackAndWhite a false si deseas mostrarla a color.
+  // ==========================================================
+  closingPhoto: {
+    blackAndWhite: true,
+    src: "",
+  },
 };

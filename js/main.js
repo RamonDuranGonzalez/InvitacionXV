@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderGallery();
   initCalendarDownload();
   initWhatsAppRSVP();
+  initClosingPhotoVariant();
   initScrollReveal();
 });
 
@@ -459,13 +460,13 @@ function initWhatsAppRSVP() {
     if (typeof EVENT_CONFIG.whatsapp.buildMessage === "function") {
       message = EVENT_CONFIG.whatsapp.buildMessage(guestName, guestsCount);
     } else {
-      const nombreTexto = guestName ? `👤 Nombre: ${guestName}\n` : "";
-      message = `¡Hola! Confirmo con mucho gusto mi asistencia a los XV Años de Jocelyn Yaritzi el 16 de enero de 2027.\n\n${nombreTexto}👥 Asistencia: ${guestsCount}`;
+      const nombreTexto = guestName ? `\u{1F464} Nombre: ${guestName}\n` : "";
+      message = `¡Hola! Confirmo con mucho gusto mi asistencia a los XV Años de Jocelyn Yaritzi el 16 de enero de 2027.\n\n${nombreTexto}\u{1F465} Asistencia: ${guestsCount}`;
     }
 
     const cleanPhone = (EVENT_CONFIG.whatsapp.phone || "").replace(/\D/g, "");
-    const base = cleanPhone ? `https://wa.me/${cleanPhone}` : `https://wa.me/`;
-    const url = `${base}?text=${encodeURIComponent(message)}`;
+    const phoneQuery = cleanPhone ? `phone=${cleanPhone}&` : "";
+    const url = `https://api.whatsapp.com/send?${phoneQuery}text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -473,7 +474,24 @@ function initWhatsAppRSVP() {
 }
 
 /* ------------------------------------------------------------
-   8. SCROLL REVEAL SUAVE CON INTERSECTION OBSERVER
+   8. VARIANTE BLANCO Y NEGRO EN LA FOTO FINAL
+   ------------------------------------------------------------ */
+function initClosingPhotoVariant() {
+  const wrap = document.getElementById("closing-photo-wrap");
+  if (!wrap) return;
+
+  const cfg = EVENT_CONFIG.closingPhoto || {};
+  const isBW = cfg.blackAndWhite !== false;
+  wrap.classList.toggle("closing-photo-wrap--bw", isBW);
+
+  if (cfg.src) {
+    const img = wrap.querySelector("img");
+    if (img) img.src = cfg.src;
+  }
+}
+
+/* ------------------------------------------------------------
+   9. SCROLL REVEAL SUAVE CON INTERSECTION OBSERVER
    ------------------------------------------------------------ */
 function initScrollReveal() {
   const observer = new IntersectionObserver(

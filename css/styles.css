@@ -1947,7 +1947,84 @@ button, a, input, select {
 }
 
 /* ============================================================
-   SECCIÓN 11: CONFIRMACIÓN POR WHATSAPP (RSVP)
+   SECCIÓN 10: UN PEQUEÑO DETALLE (MESA DE REGALOS)
+   ============================================================ */
+
+.gifts-band {
+  position: relative;
+  background: var(--bg-card-soft);
+  padding: 26px 22px 34px;
+}
+
+.gifts-card {
+  position: relative;
+  max-width: 390px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 38px 26px 34px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(216, 27, 96, 0.22);
+  overflow: hidden;
+}
+
+.gifts-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(216, 27, 96, 0.12);
+  color: var(--accent-deep);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.gifts-illustration {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 18px auto 14px;
+  color: var(--accent-deep);
+}
+
+.gifts-text {
+  font-size: 0.8rem;
+  line-height: 1.85;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  max-width: 315px;
+  margin: 0 auto;
+}
+
+.gifts-text strong {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--accent-deep);
+}
+
+.gifts-note {
+  margin-top: 16px;
+}
+
+.gifts-divider {
+  margin: 14px auto 12px;
+}
+
+.gifts-caption {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   SECCIÓN 12: CONFIRMACIÓN POR WHATSAPP (RSVP)
    ============================================================ */
 
 .rsvp-section {
@@ -2030,7 +2107,7 @@ button, a, input, select {
 }
 
 /* ============================================================
-   SECCIÓN 12: CIERRE "¡TE ESPERAMOS!"
+   SECCIÓN 13: CIERRE "¡TE ESPERAMOS!"
    ============================================================ */
 
 .closing-section {
@@ -2078,6 +2155,16 @@ button, a, input, select {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, transparent 55%, rgba(44, 6, 23, 0.82) 100%);
+}
+
+/* Variante Blanco y Negro para la foto del cierre */
+.closing-photo-wrap--bw img {
+  filter: grayscale(100%) contrast(1.06) brightness(0.98);
+  transition: filter 0.45s ease;
+}
+
+.closing-photo-wrap--bw .closing-photo-scrim {
+  background: linear-gradient(to bottom, transparent 52%, rgba(15, 14, 17, 0.84) 100%);
 }
 
 .closing-footer-stamp {
